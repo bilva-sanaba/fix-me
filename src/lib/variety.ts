@@ -4,8 +4,8 @@ import type { Cart } from "./types";
 /**
  * Restaurant variety per person: explorers who spread carts across many places
  * vs. regulars who keep ordering from the same spot. Unknown restaurants are
- * left out. Restaurant names are used as-is, so name variants of one place
- * ("35 West" / "Sushi 35 West") count as different restaurants.
+ * left out. Name variants of one place are merged when the CSV is parsed
+ * (see restaurantNames.ts).
  */
 
 /** Minimum known-restaurant carts to be ranked, so 3 carts at 3 places doesn't top the list. */

@@ -1,3 +1,4 @@
+import { canonicalRestaurant } from "./restaurantNames";
 import type { Cart } from "./types";
 
 /**
@@ -78,7 +79,7 @@ export function parseCartsCsv(text: string): Cart[] {
       id: ts ?? `row-${i}`,
       createdBy: get(r, "ordered_by") || "Unknown",
       createdAt: ts ? new Date(Number(ts) * 1000).toISOString() : ptToIso(get(r, "date"), get(r, "time")),
-      restaurant: get(r, "restaurant") || "Unknown",
+      restaurant: canonicalRestaurant(get(r, "restaurant")) || "Unknown",
       reactions: Number.isFinite(total) && get(r, "reactions_total") !== ""
         ? total
         : Object.values(breakdown).reduce((a, b) => a + b, 0),
